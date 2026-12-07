@@ -42,13 +42,17 @@ npm run dev
 3. Set the three `VITE_...` environment variables in Vercel project settings.
 4. Deploy and verify the permanent domain. Redeploy if you change environment variables.
 5. Log in with the Supabase Auth user created in step 1.
-6. Create a generator, save it, open its profile, download a QR sticker, and scan it with a separate phone. The phone will be asked to sign in.
+6. Create a generator, save it, open its profile, download a QR sticker, and scan it with a separate phone. The profile should open without signing in.
 
 ## Important
 
-- The application uses **private profiles**, requiring login. QR stickers contain only a link and Asset ID, not technical specifications.
+- The application uses **public profiles**, requiring no login. QR stickers contain only a link and Asset ID, not technical specifications.
 - **Do not print stickers before your domain is permanent and the cross-device test succeeds.** Changing the domain will invalidate already-printed QR URLs.
 - No in-app camera scanner is included: use a smartphone's built-in QR scanner, or paste the scanned URL in the Scan / find QR screen.
 - The UI currently allows any authenticated member to see edit buttons, but database policies restrict writes to admins. A later iteration can hide controls based on role.
 - This starter does not include structured maintenance history, audit logs, bulk import, backups, or production monitoring.
 - Vercel Hobby plan terms may restrict company/commercial use. Choose an appropriate hosting plan for operational use.
+
+## Public profile access
+
+Run `supabase/public_read.sql` in Supabase SQL Editor (if you have not already enabled public SELECT). This makes **every column** of the `generators` table publicly readable, including location, serial numbers and maintenance notes. Administrator write policies remain separate. Public visitors open `https://YOUR-DOMAIN/?asset=GEN-0001` without login. Use the **Admin sign in** button to manage records.
